@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series</title>
+</head>
+<body>
+
+    <h1>Bienvenido a la página de visitas</h1>
+
+    <p>Esta página ha sido visitada <span th:text="${visitas}">0</span> veces.</p>
+    <p>Último visitante: <strong th:text="${ultimoVisitante}"></strong></p>
+    <p>Dato recuperado de la Cookie: <strong>El nombre de usuario es: <span th:text="${usuarioCookie}"></span></strong></p>
+    <p>Dato recuperado de la Sesión: <strong th:text="${usuarioSesion}"></strong></p>
+
+    <hr>
+<a th:href="@{/cerrarSesion}"><button type="button">Cerrar Sesión</button></a>
+    <p th:if="${error}" th:text="${error}"></p>
+    <form th:action="@{/anadirSerie}" method="get">
+        <label for="titulo">Titulo</label>
+        <input type="text" name="titulo" id="titulo" required>
+
+        <label for="temporadas">Numero de Temporadas</label>
+        <input type="number" name="numeroTemporadas" id="temporadas" min="1" step="1" required>
+
+        <label for="genero">Género principal</label>
+        <input type="text" name="genero" id="genero" required>
+
+        <label for="creador">Nombre del Creador</label>
+        <input type="text" name="creador" id="creador" required>
+
+        <input type="submit" value="Registrar Serie">
+    </form>
+    <form th:action="@{/anadirPelicula}" method="get">
+        <label for="tituloPelicula">Titulo</label>
+        <input type="text" name="titulo" id="tituloPelicula" required>
+
+        <label for="duracion">Duración (min)</label>
+        <input type="number" name="duracion" id="duracion" min="1" step="1" required>
+
+        <label for="generoPelicula">Género principal</label>
+        <input type="text" name="genero" id="generoPelicula" required>
+
+        <label for="creadorPelicula">Nombre del Creador</label>
+        <input type="text" name="creador" id="creadorPelicula" required>
+
+        <input type="submit" value="Registrar Película">
+    </form>
+<div>
+    <a th:href="@{/ordenar(orden='asc')}"><button type="button">Ordenar A - Z</button></a>
+    <a th:href="@{/ordenar(orden='desc')}"><button type="button">Ordenar Z - A</button></a>
+</div>
+    <table border="1">
+        <tr>
+            <th>Tipo</th>
+            <th>Titulo</th>
+            <th>Temporadas / Duración</th>
+            <th>Género Principal</th>
+            <th>Creador</th>
+            <th>¿Está visto?</th>
+            <th>Acciones</th>
+        </tr>
+        <tr th:each="serie : ${series}">
+            <td th:text="${serie.tipo}"></td>
+            <td th:text="${serie.titulo}"></td>
+            <td th:text="${serie.detalle}"></td>
+            <td th:text="${serie.genero}"></td>
+            <td th:text="${serie.creador}"></td>
+            <td th:text="${serie.vista ? 'Sí' : 'No'}"></td>
+            <td>
+                <a th:href="@{/alterarVisto(id=${serie.id})}"><button type="button">Alterar Visto</button></a>
+                <a th:href="@{/delete(id=${serie.id})}"><button type="button">Eliminar</button></a>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
